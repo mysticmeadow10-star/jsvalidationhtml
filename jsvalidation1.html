@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation</title>
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Registration Form</h1>
+
+        <form onsubmit="return checkForm()">
+
+            <label>Name</label>
+            <input type="text" id="name">
+            <div id="nameError" class="error"></div>
+
+             <label>Email</label>
+            <input type="email" id="email">
+            <div id="emailError" class="error"></div>
+
+             <label>Password</label>
+            <input type="password" id="password">
+            <div id="passwordError" class="error"></div>
+
+            <button type="submit">Register</button>
+
+            <p id="success"></p>
+
+        </form>
+    </div>
+
+    <script>
+
+        function checkForm() {
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            document.getElementById("nameError").innerHTML = "";
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+            document.getElementById("success").innerHTML = "";
+
+            
+            if (name == "")
+            document.getElementById("nameError").innerHTML = "Name Cannot Be Empty.";
+            return false;
+
+            if (email == "")
+            document.getElementById("emailError").innerHTML = "Email Cannot Be Empty.";
+            return false;
+
+            if (password == "")
+            document.getElementById("passwordError").innerHTML = "Password Cannot Be Empty.";
+            return false;
+
+            if (password.length < 6 ) {
+            document.getElementById("passwordError").innerHTML = "Password must be atleast 6 characters.";
+            return false;
+            }
+
+            document.getElementById("success").innerHTML = "Form submitted successfully.";
+            return false;
+
+        }
+
+
+    </script>
+</body>
+</html>
